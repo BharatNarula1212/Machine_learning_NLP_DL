@@ -104,13 +104,13 @@ The indicator $\mathbf{1}[\cdot]$ is 1 when the prediction is wrong and 0 when i
 
 ### Step 4 — assign the learner's vote weight
 
-For $K$ classes, SAMME gives the learner this amount of influence:
+For $K$ classes, SAMME gives the learner this amount of influence. Here $\eta$ (eta) is the `learning_rate` setting:
 
-$$\alpha_t = \text{learning\_rate}\left(\ln\left(\frac{1-\varepsilon_t}{\varepsilon_t}\right) + \ln(K-1)\right)$$
+$$\alpha_t = \eta\left(\ln\left(\frac{1-\varepsilon_t}{\varepsilon_t}\right) + \ln(K-1)\right)$$
 
 For binary classification, $K=2$ and $\ln(K-1)=\ln(1)=0$, so the formula becomes:
 
-$$\alpha_t = \text{learning\_rate}\ln\left(\frac{1-\varepsilon_t}{\varepsilon_t}\right)$$
+$$\alpha_t = \eta\ln\left(\frac{1-\varepsilon_t}{\varepsilon_t}\right)$$
 
 A learner with a lower error gets a larger positive weight. For $K$ classes, a learner no better than random guessing ($\varepsilon_t \geq 1 - \frac{1}{K}$) is not useful; AdaBoost stops or discards it instead of letting it weaken the ensemble. For binary classification, this threshold is $0.5$.
 
@@ -144,7 +144,7 @@ Random Forest uses ordinary majority voting. AdaBoost uses **weighted voting**: 
 
 For binary labels represented as $-1$ and $+1$, the final prediction is:
 
-$$H(x) = \operatorname{sign}\left(\sum_{t=1}^{T}\alpha_t h_t(x)\right)$$
+$$H(x) = \mathrm{sign}\left(\sum_{t=1}^{T}\alpha_t h_t(x)\right)$$
 
 `sign` returns $+1$ when the weighted sum is positive and $-1$ when it is negative.
 
