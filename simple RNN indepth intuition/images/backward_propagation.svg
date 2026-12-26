@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c33"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="640" fill="white"/>
+  <text x="380" y="30" text-anchor="middle" font-size="19" font-weight="bold">Backward propagation through time (BPTT)</text>
+
+  <rect x="240" y="50" width="280" height="44" rx="8" fill="#ffe0e0" stroke="black" stroke-width="2"/>
+  <text x="380" y="77" text-anchor="middle" font-size="14">Loss L from the forward pass</text>
+  <line x1="380" y1="94" x2="380" y2="116" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="392" y="110" font-size="12" fill="#555">start from the output and go backwards</text>
+
+  <rect x="200" y="116" width="360" height="50" rx="8" fill="#fff3d6" stroke="black" stroke-width="2"/>
+  <text x="380" y="138" text-anchor="middle" font-size="14">Output layer: dL/dz_y = dL/dy_hat * sigmoid'(z_y)</text>
+  <text x="380" y="156" text-anchor="middle" font-size="12" fill="#555">gradient for W_y is dL/dz_y * h_T</text>
+  <line x1="380" y1="166" x2="380" y2="188" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="200" y="188" width="360" height="44" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="215" text-anchor="middle" font-size="14">Gradient reaches the last memory: dL/dh_T = W_y * dL/dz_y</text>
+  <line x1="380" y1="232" x2="380" y2="254" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="200" y="254" width="360" height="50" rx="8" fill="#eaffea" stroke="black" stroke-width="2"/>
+  <text x="380" y="276" text-anchor="middle" font-size="14">For t = T, T-1, ..., 1 (walk back through the words)</text>
+  <text x="380" y="294" text-anchor="middle" font-size="12" fill="#555">at each step, the same shared weights get a gradient</text>
+  <line x1="380" y1="304" x2="380" y2="326" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="150" y="326" width="460" height="64" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="348" text-anchor="middle" font-size="13">dL/dz_t = dL/dh_t * tanh'(z_t)</text>
+  <text x="380" y="366" text-anchor="middle" font-size="13">add to the totals:  dW_x += dL/dz_t * x_t   and   dW_h += dL/dz_t * h_(t-1)</text>
+  <text x="380" y="384" text-anchor="middle" font-size="12" fill="#555">(the totals are sums over all time steps)</text>
+  <line x1="380" y1="390" x2="380" y2="412" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="200" y="412" width="360" height="44" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="439" text-anchor="middle" font-size="14">Pass to the previous step: dL/dh_(t-1) = W_h^T * dL/dz_t</text>
+
+  <path d="M 560 434 L 620 434 L 620 279 L 560 279" fill="none" stroke="#c33" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#r)"/>
+  <text x="630" y="360" font-size="12" fill="#c33">repeat for</text>
+  <text x="630" y="376" font-size="12" fill="#c33">the earlier</text>
+  <text x="630" y="392" font-size="12" fill="#c33">word</text>
+
+  <line x1="380" y1="456" x2="380" y2="478" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="392" y="472" font-size="12" fill="#555">after t = 1, all gradients are complete</text>
+
+  <rect x="200" y="478" width="360" height="50" rx="8" fill="#ffe0e0" stroke="black" stroke-width="2"/>
+  <text x="380" y="500" text-anchor="middle" font-size="14">Update each weight once:</text>
+  <text x="380" y="518" text-anchor="middle" font-size="13">W = W - eta * (summed gradient) for W_x, W_h, W_y</text>
+  <line x1="380" y1="528" x2="380" y2="550" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="200" y="550" width="360" height="44" rx="8" fill="#f2f2f2" stroke="black" stroke-width="2"/>
+  <text x="380" y="577" text-anchor="middle" font-size="14">Next batch: forward pass again, then backward again</text>
+</svg>

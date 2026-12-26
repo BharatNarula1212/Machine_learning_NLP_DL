@@ -137,6 +137,10 @@ For multi-class output, use softmax instead of sigmoid.
 
 > **Correction to the transcript:** the video uses an activation on every hidden neuron and describes it generically as "f." In a simple RNN the usual choice is **tanh** for the hidden state. Sigmoid or softmax is used only at the output.
 
+![Forward propagation flow chart: start with h_0, loop over words, then output and loss](images/forward_propagation.svg)
+
+*Forward flow chart: each word updates the memory, the loop runs once per word, and only the final memory h_T is used for the prediction.*
+
 ### 5.2 Step by step for "the food is good"
 
 | Time step | Input | What happens |
@@ -177,6 +181,10 @@ After the forward pass we compute a loss, for example $L = (y - \hat{y})^2$ or b
 ### 6.1 The idea
 
 Because the same $W_h$ and $W_x$ are used at every time step, the gradient for each of them is the **sum of contributions from every time step**. The chain rule runs backwards through the unrolled network. This is called **Backpropagation Through Time (BPTT)**.
+
+![Backward propagation through time flow chart: from the loss back to each word, then one update](images/backward_propagation.svg)
+
+*Backward flow chart: the gradient starts at the loss and walks back through each word. Gradients for the shared weights are added up, and the weights are updated once at the end.*
 
 ### 6.2 The update rule
 
@@ -300,7 +308,6 @@ These diagrams are described in the videos but are not yet in the `images/` fold
 |---|---|---|
 | ANN vs RNN side by side (ANN all inputs at once, RNN one per step) | `ann_vs_rnn.png` | Section 3.3 |
 | One-hot vectors for "the food is good" as a table image | `one_hot_sentence.png` | Section 4 |
-| BPTT gradient flow arrows backwards through the unrolled RNN | `bptt_flow.png` | Section 6 |
 | Long sentence with a distant dependency ("sports" to "make") | `long_dependency.png` | Section 7 |
 | Gradient product chain showing repeated small factors | `gradient_chain.png` | Section 8 |
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c33"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="600" fill="white"/>
+  <text x="380" y="30" text-anchor="middle" font-size="19" font-weight="bold">Forward propagation through time (simple RNN)</text>
+
+  <!-- Step 0 -->
+  <rect x="250" y="50" width="260" height="46" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="78" text-anchor="middle" font-size="14">Start: h_0 = 0 (empty memory)</text>
+  <line x1="380" y1="96" x2="380" y2="118" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Loop header -->
+  <rect x="200" y="120" width="360" height="46" rx="8" fill="#fff3d6" stroke="black" stroke-width="2"/>
+  <text x="380" y="148" text-anchor="middle" font-size="14">For each word t = 1 ... T (one word per step)</text>
+  <line x1="380" y1="166" x2="380" y2="188" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Inputs -->
+  <rect x="40" y="190" width="200" height="44" rx="8" fill="#eaffea" stroke="black" stroke-width="2"/>
+  <text x="140" y="217" text-anchor="middle" font-size="13">input x_t (one-hot word)</text>
+  <rect x="520" y="190" width="200" height="44" rx="8" fill="#eaffea" stroke="black" stroke-width="2"/>
+  <text x="620" y="217" text-anchor="middle" font-size="13">memory h_(t-1) from last step</text>
+  <line x1="140" y1="234" x2="300" y2="258" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="620" y1="234" x2="460" y2="258" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="180" y="262" font-size="12" fill="#333">x W_x</text>
+  <text x="535" y="262" font-size="12" fill="#c33">h W_h</text>
+
+  <!-- z_t -->
+  <rect x="240" y="258" width="280" height="50" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="280" text-anchor="middle" font-size="14">z_t = W_x * x_t + W_h * h_(t-1) + b_h</text>
+  <text x="380" y="298" text-anchor="middle" font-size="12" fill="#555">add the new word and the memory, plus bias</text>
+  <line x1="380" y1="308" x2="380" y2="330" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- h_t -->
+  <rect x="240" y="330" width="280" height="46" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="358" text-anchor="middle" font-size="14">h_t = tanh(z_t)   (new memory)</text>
+
+  <!-- feedback loop -->
+  <path d="M 520 353 L 600 353 L 600 215 L 520 215" fill="none" stroke="#c33" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#r)"/>
+  <text x="640" y="290" font-size="12" fill="#c33">h_t becomes</text>
+  <text x="640" y="306" font-size="12" fill="#c33">h_(t-1) for</text>
+  <text x="640" y="322" font-size="12" fill="#c33">the next word</text>
+
+  <!-- after loop -->
+  <line x1="380" y1="376" x2="380" y2="398" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="392" y="392" font-size="12" fill="#555">after word T, h_T is the summary</text>
+  <rect x="240" y="398" width="280" height="46" rx="8" fill="#fff3d6" stroke="black" stroke-width="2"/>
+  <text x="380" y="426" text-anchor="middle" font-size="14">z_y = W_y * h_T + b_y</text>
+  <line x1="380" y1="444" x2="380" y2="466" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="466" width="280" height="46" rx="8" fill="#ffe0e0" stroke="black" stroke-width="2"/>
+  <text x="380" y="494" text-anchor="middle" font-size="14">y_hat = sigmoid(z_y)   (prediction)</text>
+  <line x1="380" y1="512" x2="380" y2="534" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="534" width="280" height="44" rx="8" fill="#f2f2f2" stroke="black" stroke-width="2"/>
+  <text x="380" y="561" text-anchor="middle" font-size="14">Loss L = (y - y_hat)^2  (compare with truth)</text>
+</svg>
