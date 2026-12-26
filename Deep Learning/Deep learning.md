@@ -8,7 +8,7 @@ A beginner-friendly reference for **Deep Learning**, from the single neuron (per
 
 > **Source note:** The concepts come from the video transcripts in this series. The library details (Keras, TensorFlow) are checked against the latest official documentation. Where a transcript sentence is imprecise or out of date, the guide corrects it in a "Correction" note.
 
-> **Images:** the diagrams in the videos are not included here. Each place that needs a picture has a line starting with **Image to add**, with the search words to find a good, freely licensed diagram (for example on Wikimedia Commons or the TensorFlow docs).
+> **Images:** diagrams are stored in the `images/` folder. They come from Wikimedia Commons (freely licensed, source named in each caption) or were generated for these notes.
 
 ---
 
@@ -22,7 +22,9 @@ These three terms are nested inside each other:
 | Machine Learning (ML) | A subset of AI where systems learn patterns from data | Linear regression, decision trees, random forest |
 | Deep Learning (DL) | A subset of ML that uses multi-layer neural networks | Image recognition, speech assistants, language models |
 
-> **Image to add:** nested circles showing AI containing ML containing DL. Search: "AI vs machine learning vs deep learning diagram".
+<img src="images/ai_ml_dl.png" alt="Nested circles: AI contains ML, which contains DL" width="380">
+
+*AI contains machine learning, which contains deep learning. (Wikimedia Commons, AI-ML-DL.svg)*
 
 **Remember:** *Deep learning is machine learning that uses neural networks with many layers.*
 
@@ -76,7 +78,9 @@ The model takes IQ and study hours, computes $z$, and applies an activation func
 
 > **Correction to the transcript:** the video describes the bias as "noise." A bias is better described as an offset or intercept. It lets the decision line move away from the origin, so the neuron can still activate when all inputs are zero or small.
 
-**Image to add:** a labeled perceptron diagram with inputs, weights, a sum node, bias, and an activation box. Search: "perceptron diagram inputs weights bias activation".
+<img src="images/perceptron.png" alt="Perceptron: inputs times weights, summed, then passed through an activation f" width="480">
+
+*A perceptron: inputs are multiplied by weights, summed (+), and passed through an activation function f. (Wikimedia Commons, Perceptron.svg)*
 
 **Remember:** *A perceptron computes a weighted sum plus bias, then activates it.*
 
@@ -99,7 +103,9 @@ The model takes IQ and study hours, computes $z$, and applies an activation func
 
 These limits are why we move to **multi-layer neural networks**, which add hidden layers and use backpropagation.
 
-**Image to add:** two scatter plots, one linearly separable with a line, one XOR-style with no single line. Search: "linearly separable vs XOR perceptron".
+<img src="images/xor.png" alt="Linearly separable data versus the XOR pattern" width="560">
+
+*Left: a single line separates the classes. Right: XOR cannot be separated by one line.*
 
 **Remember:** *A single perceptron can only draw one straight boundary.*
 
@@ -137,7 +143,9 @@ $$\sigma(1.151) = \frac{1}{1 + e^{-1.151}} \approx 0.759$$
 
 That value, 0.759, is the output of the hidden neuron. It becomes the input to the next layer.
 
-**Image to add:** a two-layer network diagram with arrows labelled $w_1 \dots w_8$ and biases. Search: "neural network forward propagation diagram hidden layer".
+<img src="images/neural_network.png" alt="Neural network with input, hidden, and output layers" width="380">
+
+*A network with an input layer, a hidden layer, and an output layer; each arrow carries a weight. (Wikimedia Commons, Artificial neural network.svg)*
 
 **Remember:** *Forward propagation: multiply by weights, add bias, activate, pass forward, until the output.*
 
@@ -177,7 +185,9 @@ Plot loss against a weight. For a simple model, the curve is a bowl with one **g
 - Too large: the steps overshoot and may never settle.
 - Use a small value (for example 0.001 or 0.01) and tune it.
 
-**Image to add:** a bowl-shaped loss curve with a ball rolling to the minimum. Search: "gradient descent loss curve global minimum learning rate".
+<img src="images/gradient_descent.png" alt="Gradient descent steps moving toward the minimum on contour lines" width="340">
+
+*Gradient descent takes repeated steps downhill (x0 to x4) toward the minimum. (Wikimedia Commons, Gradient descent.svg)*
 
 **Remember:** *Backpropagation computes the slopes. Gradient descent uses them to move each weight a small step toward lower loss.*
 
@@ -213,7 +223,9 @@ $$\sigma'(z) = \sigma(z)\big(1-\sigma(z)\big) \le 0.25$$
 
 So every sigmoid layer multiplies the gradient by at most 0.25. In a deep network, after many layers the gradient becomes almost zero. The early weights barely change, and training stalls. This is the **vanishing gradient problem**.
 
-**Image to add:** a plot of the sigmoid curve and its derivative (peak 0.25). Search: "sigmoid derivative maximum 0.25 plot".
+<img src="images/sigmoid_derivative.png" alt="Sigmoid and its derivative, which peaks at 0.25" width="420">
+
+*The sigmoid and its derivative, which never exceeds 0.25.*
 
 **Remember:** *Sigmoid's slope is at most 0.25. Stack many sigmoid layers, and the gradient vanishes.*
 
@@ -277,7 +289,9 @@ $$f(z) = \begin{cases} z & z > 0 \\ \alpha(e^{z}-1) & z \le 0 \end{cases}$$
 | ELU | (-α, ∞) | 1 | Hidden layers, zero-centred benefit |
 | Softmax | (0, 1), sums to 1 | — | Multi-class output layer |
 
-**Image to add:** graphs of sigmoid, tanh, ReLU, leaky ReLU, and ELU side by side. Search: "activation functions sigmoid tanh ReLU leaky ReLU ELU graphs".
+<img src="images/activations.png" alt="Graphs of sigmoid, tanh, ReLU, leaky ReLU, and ELU" width="760">
+
+*Sigmoid, tanh, ReLU, leaky ReLU, and ELU side by side.*
 
 **Remember:** *Use sigmoid only at a binary output. Use ReLU (or a variant) for hidden layers.*
 
@@ -295,7 +309,9 @@ $$\text{softmax}(z)_j = \frac{e^{z_j}}{\sum_{k=1}^{K} e^{z_k}}$$
 
 > **Correction to the transcript:** the video's arithmetic uses slightly different intermediate values. The method is correct: divide each exponential by the sum of all exponentials.
 
-**Image to add:** a bar chart of softmax probabilities for four classes. Search: "softmax probability bar chart classes".
+<img src="images/softmax.png" alt="Bar chart of softmax probabilities for four classes" width="380">
+
+*Softmax turns raw scores into probabilities that sum to 1.*
 
 **Remember:** *Softmax turns scores into probabilities for several classes that sum to 1.*
 
@@ -368,7 +384,9 @@ Same loss as categorical cross-entropy, but the label is a single integer (for e
 
 > **Note:** the transcript says sparse categorical cross-entropy "does not give probabilities for other categories." That is not quite right. The model still outputs probabilities for all classes. The loss just takes the integer label, so you do not have to one-hot encode it.
 
-**Image to add:** a plot of $-\log(p)$ showing that a confident wrong prediction is penalized heavily. Search: "cross entropy loss curve -log p".
+<img src="images/cross_entropy.png" alt="Plot of -log(p): loss grows sharply as the predicted probability approaches 0" width="400">
+
+*The loss $-\log(p)$ explodes as the probability of the true class approaches 0.*
 
 **Remember:** *Match the loss to the output: sigmoid goes with binary cross-entropy, softmax goes with (sparse) categorical cross-entropy.*
 
@@ -458,7 +476,9 @@ Default values in Keras: $\beta_1 = 0.9$, $\beta_2 = 0.999$, learning rate $0.00
 
 > **Correction to the transcript:** the video calls Adam "the best optimizer." It is a strong default that works well in many problems, but it is not best for every task. Tune the learning rate, and compare with SGD plus momentum on your data.
 
-**Image to add:** an animation or diagram comparing SGD zigzag and momentum smooth path. Search: "SGD vs momentum vs Adam optimizer convergence".
+<img src="images/momentum.png" alt="SGD zigzag path versus momentum path on contour lines" width="520">
+
+*Plain SGD zigzags across the valley; momentum smooths the path toward the minimum.*
 
 **Remember:** *Start with Adam and a learning rate of 0.001. Compare with SGD plus momentum if results plateau.*
 
@@ -536,7 +556,9 @@ from tensorflow.keras import layers
 layers.Dropout(rate=0.3)   # drops 30% of inputs during training only
 ```
 
-**Image to add:** a network diagram with some neurons crossed out during training. Search: "dropout neural network diagram neurons dropped".
+<img src="images/dropout.png" alt="A network before and after dropout, with some neurons removed" width="640">
+
+*Dropout randomly switches off neurons during each training step. (Wikimedia Commons, Dropout mechanism.png)*
 
 **Remember:** *Dropout is active only during training. At inference, every neuron is used.*
 
@@ -560,7 +582,13 @@ A CNN is loosely inspired by this idea: early filters find edges, deeper filters
 
 > **Correction to the transcript:** the brain analogy is an inspiration, not an exact copy. The V1 to V5 labels are a simplified textbook model, and CNN layers are not literally the same as brain regions.
 
-**Image to add:** the visual pathway from retina to visual cortex, and a CNN stack of feature maps. Search: "visual cortex V1 V2 pathway diagram" and "CNN feature hierarchy edges to objects".
+<img src="images/visual_pathway.png" alt="Visual pathway from the retina to the primary visual cortex" width="460">
+
+*The visual pathway from the eyes to the primary visual cortex. (Wikimedia Commons, Human visual pathway.svg)*
+
+<img src="images/cnn_hierarchy.png" alt="A CNN as a stack of feature-map volumes" width="400">
+
+*A CNN stacks volumes of feature maps (width, height, depth). (Wikimedia Commons, Conv layers.png)*
 
 **Remember:** *CNNs learn edges first, then shapes, then objects, using shared filters.*
 
@@ -591,7 +619,9 @@ This keeps values small and stable for training.
 x_train = x_train / 255.0
 ```
 
-**Image to add:** an RGB image split into its red, green, and blue channels. Search: "RGB image split into red green blue channels".
+<img src="images/rgb_channels.png" alt="An RGB image split into red, green, and blue channels" width="400">
+
+*A colour image split into its red, green, and blue channels. (Wikimedia Commons, RGB channels separation.png)*
 
 **Remember:** *Image shape is (height, width, channels). Normalize by dividing by 255.*
 
@@ -625,7 +655,9 @@ $$\text{output} = n - f + 1$$
 
 For a $6 \times 6$ image and a $3 \times 3$ filter: $6 - 3 + 1 = 4$, so the output is $4 \times 4$.
 
-**Image to add:** a sliding-window animation of a $3 \times 3$ filter over a $6 \times 6$ image. Search: "convolution operation sliding window animation filter".
+<img src="images/convolution.gif" alt="Animation of a 3x3 filter sliding over an image" width="390">
+
+*A filter slides across the image, producing one output value per position. (Wikimedia Commons, 2D Convolution Animation.gif)*
 
 **Remember:** *A convolution multiplies a patch by the filter, sums the result, and slides. Each filter produces one feature map.*
 
@@ -657,7 +689,9 @@ where $n$ is the input size, $f$ the filter size, $p$ the padding per side, and 
 
 > **Correction to the transcript:** the video's formula $n - f + 2p + 1$ is the stride-1 version of the general formula above. It is correct for stride 1 only.
 
-**Image to add:** a 5×5 image with a one-pixel zero border. Search: "zero padding convolution diagram".
+<img src="images/padding.gif" alt="Convolution with same (zero) padding: a border of zeros keeps the output size" width="320">
+
+*With zero padding, the border of zeros keeps the output the same size as the input. (Wikimedia Commons, Convolution arithmetic - Same padding no strides.gif)*
 
 **Remember:** *Padding keeps size. Stride controls how fast the filter moves. Use the general formula for any settings.*
 
@@ -697,7 +731,9 @@ $$\begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix} \rightarrow 4$$
 
 > **Correction to the transcript:** the video calls average pooling "mean" pooling and uses "min pooling" as a main option. The usual names are **max**, **average**, and rarely **min**.
 
-**Image to add:** a $4 \times 4$ grid being reduced to $2 \times 2$ by max pooling. Search: "max pooling 2x2 stride 2 example diagram".
+<img src="images/max_pooling.png" alt="Max pooling reducing a 4x4 grid to 2x2 by taking the maximum of each block" width="480">
+
+*Max pooling (2×2, stride 2) keeps the largest value in each block. (Wikimedia Commons, Max pooling.png)*
 
 **Remember:** *Max pooling keeps the strongest response in each window and halves the size.*
 
@@ -727,7 +763,9 @@ After several convolution and pooling blocks, the feature maps are small but hav
 
 The convolution part is **feature extraction**. The flatten and dense part is **classification**.
 
-**Image to add:** the MNIST pipeline with the shape at each stage. Search: "CNN MNIST architecture diagram feature maps flatten dense".
+<img src="images/cnn_pipeline.png" alt="CNN pipeline: convolution, pooling, flatten, dense output" width="720">
+
+*Typical CNN: convolution and pooling layers extract features, then flatten and dense layers classify. (Wikimedia Commons, Typical cnn.png)*
 
 **Remember:** *Convolution and pooling extract features. Flatten plus dense layers classify them.*
 
@@ -748,7 +786,9 @@ Conv + ReLU → Pool → Conv + ReLU → Pool → Conv + ReLU → Pool → Flatt
 - Flatten and dense layers produce probabilities for classes such as horse, zebra, or dog.
 - Training uses forward propagation, a loss (categorical cross-entropy), and backpropagation to update all filter weights.
 
-**Image to add:** a full CNN pipeline diagram with feature maps at each step. Search: "convolutional neural network architecture feature maps softmax zebra horse dog".
+<img src="images/cnn_pipeline.png" alt="Full CNN pipeline with feature maps at each step ending in a classifier" width="720">
+
+*The full pipeline: input image, repeated convolution and pooling, flatten, dense layers, and a softmax output.*
 
 **Remember:** *Every filter weight in every convolution layer is learned by backpropagation.*
 
