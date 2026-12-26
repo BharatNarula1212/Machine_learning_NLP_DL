@@ -78,7 +78,7 @@ The model takes IQ and study hours, computes $z$, and applies an activation func
 
 > **Correction to the transcript:** the video describes the bias as "noise." A bias is better described as an offset or intercept. It lets the decision line move away from the origin, so the neuron can still activate when all inputs are zero or small.
 
-<img src="images/perceptron.png" alt="Perceptron: inputs times weights, summed, then passed through an activation f" width="480">
+<img src="images/perceptron.png" alt="Perceptron diagram: inputs times weights, summed, then passed through activation f, giving o = f(sum of i_k W_k)" width="480">
 
 *A perceptron: inputs are multiplied by weights, summed (+), and passed through an activation function f. (Wikimedia Commons, Perceptron.svg)*
 
@@ -558,7 +558,7 @@ layers.Dropout(rate=0.3)   # drops 30% of inputs during training only
 
 <img src="images/dropout.png" alt="A network before and after dropout, with some neurons removed" width="640">
 
-*Dropout randomly switches off neurons during each training step. (Wikimedia Commons, Dropout mechanism.png)*
+*Left: a regular network. Right: the same network with some neurons dropped during one training step. (Wikimedia Commons, Dropout mechanism.png)*
 
 **Remember:** *Dropout is active only during training. At inference, every neuron is used.*
 
@@ -584,7 +584,7 @@ A CNN is loosely inspired by this idea: early filters find edges, deeper filters
 
 <img src="images/visual_pathway.png" alt="Visual pathway from the retina to the primary visual cortex" width="460">
 
-*The visual pathway from the eyes to the primary visual cortex. (Wikimedia Commons, Human visual pathway.svg)*
+*The visual pathway: from the retina through the optic nerve and the lateral geniculate nucleus (LGN) to the primary visual cortex at the back of the brain. (Wikimedia Commons, Human visual pathway.svg)*
 
 <img src="images/cnn_hierarchy.png" alt="A CNN as a stack of feature-map volumes" width="400">
 
