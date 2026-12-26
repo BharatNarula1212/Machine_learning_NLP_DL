@@ -162,7 +162,7 @@ The weights $\alpha_{ij}$ form a matrix: one row per output word, one column per
 
 ![Figure 3 of Bahdanau et al. 2014: four sample alignment matrices from English-French translation](images/bahdanau_fig3_alignments.png)
 
-*Official paper figure: Bahdanau, Cho and Bengio (2014), Figure 3 (arXiv:1409.0473). Each grid is an alignment matrix. The x-axis is the source sentence and the y-axis is the generated translation. A bright cell means a large attention weight. Most bright cells lie along the diagonal, so the model translates in roughly the same word order, but it can jump when the grammar changes, such as "European Economic Area" and "zone économique européenne".*
+*Official paper figure: Bahdanau, Cho and Bengio (2014), Figure 3 (arXiv:1409.0473). Each grid shows the attention weight alpha_ij for the i-th French word (y-axis) and the j-th English source word (x-axis). Brighter means a larger weight. Panel (a) is an arbitrary sentence; panels (b to d) are random test sentences of 10 to 20 words without unknown words.*
 
 **Remember:** *Plot the attention weights to see which input words the model used for each output word.*
 
