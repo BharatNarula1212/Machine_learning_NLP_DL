@@ -79,6 +79,10 @@ Each hidden neuron receives:
 
 ### 3.3 ANN vs. RNN
 
+![ANN (whole input at once) next to an RNN (one item per step, with a loop)](images/ann_vs_rnn.png)
+
+*Left: a feed-forward ANN (Wikimedia Commons, Feed forward neural net.gif). Right: an RNN folded and unfolded over time (Wikimedia Commons, Recurrent neural network unfold.svg).*
+
 | Topic | ANN | Simple RNN |
 |---|---|---|
 | Input | Whole input at once | One item per time step |
@@ -105,6 +109,10 @@ Use a small example: "the food is good" with vocabulary `{the, food, is, good, b
 | good | 0 0 0 1 0 |
 
 So the input at each step is a vector of size 5. The sentence has 4 steps, so the input has shape $4 \times 5$.
+
+![One-hot vector table for the sentence "the food is good"](images/one_hot_sentence.png)
+
+*Each row is one time step. Exactly one 1 marks the word at that step.*
 
 > **Note:** one-hot vectors are used here because they are simple. In practice, learned **embeddings** (dense vectors) are used more often, and they make the input much smaller.
 
@@ -224,6 +232,10 @@ In a longer sentence such as:
 
 the missing word may depend on "sports" many steps earlier. For a long sentence, the update for the first word passes through many steps of multiplication before it reaches the final loss. Simple RNNs struggle to carry that information across many steps.
 
+![Long sentence with "sports" and the blank to fill 12 steps apart](images/long_dependency.png)
+
+*The word that matters ("sports") is 12 steps before the blank. A simple RNN has to carry it through every step in between.*
+
 **Remember:** *Simple RNNs handle short-range context. Long-range context is hard to learn.*
 
 ---
@@ -243,6 +255,10 @@ $$\frac{\partial h_T}{\partial h_t} = \prod_{k=t+1}^{T} \frac{\partial h_k}{\par
 ![Contribution of each time step to the gradient, showing recent words dominate](images/vanishing_gradient.svg)
 
 *Illustration only: the earlier a word is, the smaller its contribution to the update.*
+
+![Chain of hidden states with a factor of 0.25 at each step going backwards](images/gradient_chain.png)
+
+*Illustration only: each step back multiplies the gradient by a small factor (0.25 here). After 4 steps it is about 0.004 of the original.*
 
 > **Correction to the transcript:** the video stresses the sigmoid derivative (at most 0.25) as the main cause. In the RNN hidden state, the activation is usually tanh, whose derivative is at most 1, so the shrinking comes mainly from repeated multiplication by $W_h$ and the tanh derivatives. Sigmoid's small derivative makes the problem worse, which is why the transcript's point is still useful.
 
@@ -308,18 +324,17 @@ For a sequence-to-sequence output (one prediction per step), set `return_sequenc
 
 ---
 
-## 10. Diagrams Still to Add
+## 10. Diagram Sources
 
-These diagrams are described in the videos but are not yet in the `images/` folder. Add them when available, using the file names shown.
+All diagrams are now in the `images/` folder and placed in the sections below.
 
-| Diagram to draw or find | Suggested file name | Where it belongs |
-|---|---|---|
-| ANN vs RNN side by side (ANN all inputs at once, RNN one per step) | `ann_vs_rnn.png` | Section 3.3 |
-| One-hot vectors for "the food is good" as a table image | `one_hot_sentence.png` | Section 4 |
-| Long sentence with a distant dependency ("sports" to "make") | `long_dependency.png` | Section 7 |
-| Gradient product chain showing repeated small factors | `gradient_chain.png` | Section 8 |
+| Diagram | File name | Section | Source |
+|---|---|---|---|
+| ANN vs RNN side by side | `ann_vs_rnn.png` | 3.3 | Wikimedia Commons (Feed forward neural net.gif and Recurrent neural network unfold.svg), combined |
+| One-hot vectors for "the food is good" | `one_hot_sentence.png` | 4 | Generated for this guide |
+| Long sentence with a distant dependency | `long_dependency.png` | 7.2 | Generated for this guide |
+| Gradient product chain | `gradient_chain.png` | 8.1 | Generated for this guide |
 
-Until those exist, the three diagrams above are used.
 
 ---
 

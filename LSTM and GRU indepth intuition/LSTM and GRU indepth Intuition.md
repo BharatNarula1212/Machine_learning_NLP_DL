@@ -88,7 +88,9 @@ $$f_t \odot c_{t-1} = (0 \times 6,\; 0.5 \times 8,\; 1 \times 9) = (0, 4, 9)$$
 
 The first memory is erased, the second is halved, and the third is kept.
 
-**Image to add:** a bar chart with gate values 0, 0.5, 1 erasing or keeping memory bars. Search: "LSTM forget gate element-wise multiplication diagram".
+<img src="images/forget_gate.png" alt="Bars: old memory (6, 8, 9) times forget gate (0, 0.5, 1) gives kept memory (0, 4, 9)" width="720">
+
+*The forget gate multiplies each memory value: 0 erases it, 0.5 halves it, 1 keeps it.*
 
 **Remember:** *The forget gate multiplies the old memory by values between 0 and 1.*
 
@@ -117,6 +119,10 @@ Keep all old memory ($f_t = 1$), with input gate $i_t = (1, 0, 1)$ and candidate
 $$i_t \odot \tilde{c}_t = (0.4,\; 0,\; 0.6)$$
 
 The first and third positions gain new information. The second position is blocked, so nothing is written there.
+
+<img src="images/input_candidate.png" alt="Input gate times candidate gives the written values, which are added to the old cell state" width="820">
+
+*The input gate filters the candidate; only the allowed part is added to the cell state.*
 
 > **Note:** the transcript writes the input gate and the forget gate with the same W and b names for each, and calls the update "adding new information." The equation above is the standard form.
 
@@ -183,6 +189,10 @@ The video turns each word into a small vector (in the example, 3 features tracki
 
 At the end, the cell state holds the overall judgement, and the output gate reveals it for the final prediction $\hat{y}$.
 
+<img src="images/review_memory.png" alt="Line chart of good, bad, and healthy memory values changing across the review" width="680">
+
+*Illustrative values only: praise raises "good", the health warning lowers it and raises "bad", and the final positive reason lifts "good" and "healthy" again.*
+
 ### How the weights are learned
 
 1. Run the forward pass through all words.
@@ -216,7 +226,9 @@ The output gate uses the new $c_t$ because it is computed after the cell update.
 
 > **Correction to the transcript:** the video describes peephole connections as "letting the gates look at the cell state," which is correct. The name "pip hole" is spelled "peephole." The video's attribution to 2000 is correct.
 
-**Image to add:** a diagram showing extra dashed lines from the cell state to each gate. Search: "LSTM peephole connections diagram".
+<img src="images/peephole.png" alt="LSTM cell with peephole connections from the cell state c_t to the input, forget and output gates" width="620">
+
+*Peephole LSTM (Wikimedia Commons, Peephole Long Short-Term Memory.svg): the arrows from the cell $c_t$ back to the input, forget, and output gates are the peepholes.*
 
 **Remember:** *Peephole connections let gates read the cell state before deciding.*
 
@@ -229,6 +241,10 @@ Instead of separate forget and input decisions, this variant couples them:
 $$c_t = f_t \odot c_{t-1} + (1 - f_t) \odot \tilde{c}_t$$
 
 So the input gate is $i_t = 1 - f_t$. The network writes new information only in the places where it erases old information. Where nothing is erased, nothing new is written.
+
+<img src="images/cifg.png" alt="Forget gate values 0, 0.5, 1 and the matching input gate values 1, 0.5, 0" width="520">
+
+*The input gate is simply $1 - f_t$: full erase means full write, full keep means no write.*
 
 This reduces the number of gates and parameters, and it matches the idea "only input new values when you forget something older."
 
@@ -272,6 +288,10 @@ The candidate sees only 20%, 40%, 80%, and 20% of each old memory value. This is
 ---
 
 ## 12. LSTM vs. GRU
+
+<img src="images/lstm_vs_gru.png" alt="LSTM unit with three gates above GRU unit with two gates" width="560">
+
+*LSTM (top) and GRU (bottom) unrolled over time (Wikimedia Commons, Long Short-Term Memory.svg and Gated Recurrent Unit.svg). The GRU has one memory line and fewer gates.*
 
 | Topic | LSTM | GRU |
 |---|---|---|
@@ -332,18 +352,18 @@ Parameter formulas used in these numbers (with bias):
 
 ---
 
-## 14. Diagrams Still to Add
+## 14. Diagram Sources
 
-These diagrams are described in the videos but are not in the `images/` folder yet.
+All diagrams are in the `images/` folder and placed in the sections shown.
 
-| Diagram to draw or find | Suggested file name | Where it belongs |
-|---|---|---|
-| Forget gate step: erase/keep bars with values 0, 0.5, 1 | `forget_gate.png` | Section 4 |
-| Input gate and candidate combining into the cell state | `input_candidate.png` | Section 5 |
-| Peephole connections (dashed lines from cell state to gates) | `peephole.png` | Section 9 |
-| Coupled forget and input gate ($1 - f_t$) | `cifg.png` | Section 10 |
-| Review example: memory values changing word by word | `review_memory.png` | Section 8 |
-| LSTM and GRU side by side | `lstm_vs_gru.png` | Section 12 |
+| Diagram | File name | Section | Source |
+|---|---|---|---|
+| Forget gate bars | `forget_gate.png` | 4 | Generated for this guide |
+| Input gate and candidate | `input_candidate.png` | 5 | Generated for this guide |
+| Peephole connections | `peephole.png` | 9 | Wikimedia Commons (Peephole Long Short-Term Memory.svg) |
+| Coupled forget and input gate | `cifg.png` | 10 | Generated for this guide |
+| Review example memory values | `review_memory.png` | 8 | Generated (illustrative values) |
+| LSTM and GRU side by side | `lstm_vs_gru.png` | 12 | Wikimedia Commons (Long Short-Term Memory.svg, Gated Recurrent Unit.svg), combined |
 
 ---
 
