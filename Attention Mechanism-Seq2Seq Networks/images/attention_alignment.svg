@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="440" fill="white"/>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="bold">Attention weights: which source words the decoder looks at</text>
+
+  <!-- decoder output word on top -->
+  <rect x="330" y="60" width="200" height="50" rx="8" fill="#eaffea" stroke="black" stroke-width="2"/>
+  <text x="430" y="90" text-anchor="middle" font-size="14">output word: "gracias"</text>
+  <line x1="430" y1="150" x2="430" y2="110" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="330" y="150" width="200" height="40" rx="8" fill="#ffe9c7" stroke="black" stroke-width="2"/>
+  <text x="430" y="175" text-anchor="middle" font-size="13">context c(i) = weighted sum</text>
+
+  <!-- encoder words at bottom -->
+  <rect x="90" y="320" width="150" height="50" rx="8" fill="#dbe8ff" stroke="black" stroke-width="2"/>
+  <text x="165" y="350" text-anchor="middle" font-size="14">"Hello"  h1</text>
+  <rect x="355" y="320" width="150" height="50" rx="8" fill="#dbe8ff" stroke="black" stroke-width="2"/>
+  <text x="430" y="350" text-anchor="middle" font-size="14">"what's"  h2</text>
+  <rect x="620" y="320" width="150" height="50" rx="8" fill="#dbe8ff" stroke="black" stroke-width="2"/>
+  <text x="695" y="350" text-anchor="middle" font-size="14">"up"  h3</text>
+
+  <!-- weighted arrows: thicker = bigger weight -->
+  <line x1="165" y1="320" x2="400" y2="190" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="255" y="250" font-size="13">a = 0.1</text>
+  <line x1="430" y1="320" x2="430" y2="190" stroke="black" stroke-width="6" marker-end="url(#a)"/>
+  <text x="442" y="260" font-size="13">a = 0.7</text>
+  <line x1="695" y1="320" x2="460" y2="190" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+  <text x="600" y="250" font-size="13">a = 0.2</text>
+
+  <text x="430" y="410" text-anchor="middle" font-size="13" fill="#555">The weights a(i,j) add up to 1. Here "gracias" mostly looks at "what's up" (0.7), the words that carry its meaning.</text>
+</svg>

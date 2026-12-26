@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="440" fill="white"/>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="bold">Attention at one decoder step i (flow chart)</text>
+
+  <!-- step boxes -->
+  <rect x="40" y="60" width="170" height="50" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="125" y="82" text-anchor="middle" font-size="13">previous decoder state</text>
+  <text x="125" y="100" text-anchor="middle" font-size="13">s(i-1)</text>
+
+  <rect x="40" y="150" width="170" height="50" rx="8" fill="#dbe8ff" stroke="black" stroke-width="2"/>
+  <text x="125" y="172" text-anchor="middle" font-size="13">encoder states</text>
+  <text x="125" y="190" text-anchor="middle" font-size="13">h(1) ... h(T)  (bidirectional)</text>
+
+  <rect x="260" y="105" width="190" height="60" rx="8" fill="#fff3d6" stroke="black" stroke-width="2"/>
+  <text x="355" y="128" text-anchor="middle" font-size="13">alignment score e(i,j)</text>
+  <text x="355" y="148" text-anchor="middle" font-size="12">small feed-forward net on s(i-1), h(j)</text>
+  <line x1="210" y1="85" x2="260" y2="125" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="210" y1="175" x2="260" y2="145" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="510" y="105" width="150" height="60" rx="8" fill="#ffe0e0" stroke="black" stroke-width="2"/>
+  <text x="585" y="130" text-anchor="middle" font-size="13">softmax over j</text>
+  <text x="585" y="150" text-anchor="middle" font-size="12">attention weights a(i,j)</text>
+  <line x1="450" y1="135" x2="510" y2="135" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="700" y="105" width="130" height="60" rx="8" fill="#eaffea" stroke="black" stroke-width="2"/>
+  <text x="765" y="130" text-anchor="middle" font-size="13">context c(i)</text>
+  <text x="765" y="150" text-anchor="middle" font-size="12">sum a(i,j) * h(j)</text>
+  <line x1="660" y1="135" x2="700" y2="135" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="210" y1="175" x2="700" y2="175" stroke="#1f5fbf" stroke-width="0"/>
+  <line x1="210" y1="175" x2="700" y2="175" stroke="#1f5fbf" stroke-width="0"/>
+
+  <!-- decoder step -->
+  <rect x="520" y="260" width="200" height="56" rx="8" fill="#ffe9c7" stroke="black" stroke-width="2"/>
+  <text x="620" y="282" text-anchor="middle" font-size="13">decoder step i</text>
+  <text x="620" y="302" text-anchor="middle" font-size="12">input: y(i-1) and c(i) -&gt; s(i), y(i)</text>
+  <line x1="765" y1="165" x2="700" y2="260" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="125" y1="110" x2="125" y2="270" stroke="black" stroke-width="0"/>
+  <line x1="210" y1="85" x2="520" y2="285" stroke="black" stroke-width="0"/>
+  <line x1="600" y1="165" x2="620" y2="260" stroke="black" stroke-width="0"/>
+
+  <!-- feedback: s(i) becomes s(i-1) for the next step -->
+  <path d="M 720 288 L 800 288 L 800 80 L 210 80" fill="none" stroke="#c33" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#a)"/>
+  <text x="810" y="200" font-size="12" fill="#c33">s(i) is the</text>
+  <text x="810" y="216" font-size="12" fill="#c33">next step's</text>
+  <text x="810" y="232" font-size="12" fill="#c33">s(i-1)</text>
+
+  <text x="430" y="400" text-anchor="middle" font-size="13" fill="#555">A new context c(i) is computed at every decoder step, so the decoder can look at different source words for different output words.</text>
+</svg>
