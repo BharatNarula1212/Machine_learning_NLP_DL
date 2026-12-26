@@ -88,6 +88,10 @@ This $c_i$ is recomputed for every output word.
 
 *At each decoder step, scores are computed from $s_{i-1}$ and each $h_j$. Softmax turns them into weights, and the weighted sum is the new context $c_i$. The new state $s_i$ feeds the next step.*
 
+![Figure 1 of Bahdanau et al. 2014: the attention model with a bidirectional encoder, alignment weights a_t,j and the context from all h_j](images/bahdanau_fig1_bidirectional_attention.png)
+
+*Official paper figure: Bahdanau, Cho and Bengio (2014), Figure 1 (arXiv:1409.0473). The bidirectional encoder states h_j feed the alignment weights a_t,j, which are combined into the context that the decoder state s_t uses.*
+
 **Remember:** *Score, normalize, average: the three steps that build a new context for every output word.*
 
 > **Correction to the transcript:** the video describes the decoder "removing the line from $s_0$" and passing $s_1$ instead. The clean rule is: at step $i$, compute $c_i$ from $s_{i-1}$ and all $h_j$. Then feed $c_i$, $y_{i-1}$, and $s_{i-1}$ into the decoder to get $s_i$ and $y_i$.
@@ -155,6 +159,10 @@ The weights $\alpha_{ij}$ form a matrix: one row per output word, one column per
 ![Attention weights: the output word looks mostly at one input word, weights 0.1, 0.7, 0.2](images/attention_alignment.svg)
 
 *Thicker arrow means a larger attention weight. The weights add to 1.*
+
+![Figure 3 of Bahdanau et al. 2014: four sample alignment matrices from English-French translation](images/bahdanau_fig3_alignments.png)
+
+*Official paper figure: Bahdanau, Cho and Bengio (2014), Figure 3 (arXiv:1409.0473). Each grid is an alignment matrix. The x-axis is the source sentence and the y-axis is the generated translation. A bright cell means a large attention weight. Most bright cells lie along the diagonal, so the model translates in roughly the same word order, but it can jump when the grammar changes, such as "European Economic Area" and "zone économique européenne".*
 
 **Remember:** *Plot the attention weights to see which input words the model used for each output word.*
 
