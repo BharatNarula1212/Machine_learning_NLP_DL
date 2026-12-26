@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="500" fill="white"/>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="bold">GRU cell: one memory (h_t) and two gates</text>
+
+  <!-- single memory highway -->
+  <line x1="40" y1="110" x2="820" y2="110" stroke="#1f5fbf" stroke-width="4" marker-end="url(#a)"/>
+  <text x="50" y="98" font-size="14" fill="#1f5fbf">h_(t-1) memory in</text>
+  <text x="650" y="98" font-size="14" fill="#1f5fbf">h_t memory out</text>
+
+  <!-- update gate z_t: mixes old memory and candidate -->
+  <rect x="150" y="200" width="150" height="50" rx="8" fill="#ffe9c7" stroke="black" stroke-width="2"/>
+  <text x="225" y="222" text-anchor="middle" font-size="13">update gate z_t</text>
+  <text x="225" y="240" text-anchor="middle" font-size="11" fill="#555">sigmoid (0 to 1)</text>
+
+  <!-- reset gate r_t: how much old memory to use for candidate -->
+  <rect x="340" y="200" width="150" height="50" rx="8" fill="#ffe9c7" stroke="black" stroke-width="2"/>
+  <text x="415" y="222" text-anchor="middle" font-size="13">reset gate r_t</text>
+  <text x="415" y="240" text-anchor="middle" font-size="11" fill="#555">sigmoid (0 to 1)</text>
+
+  <!-- candidate -->
+  <rect x="530" y="200" width="170" height="50" rx="8" fill="#ffd6d6" stroke="black" stroke-width="2"/>
+  <text x="615" y="222" text-anchor="middle" font-size="13">candidate h~_t</text>
+  <text x="615" y="240" text-anchor="middle" font-size="11" fill="#555">tanh(W [r x h_(t-1), x_t])</text>
+
+  <!-- point operations on the highway -->
+  <circle cx="225" cy="110" r="14" fill="white" stroke="black" stroke-width="2"/>
+  <text x="225" y="116" text-anchor="middle" font-size="16">1-z</text>
+  <circle cx="615" cy="110" r="14" fill="white" stroke="black" stroke-width="2"/>
+  <text x="615" y="116" text-anchor="middle" font-size="16">+</text>
+
+  <!-- input concatenation -->
+  <rect x="250" y="370" width="260" height="40" rx="8" fill="#e8f0ff" stroke="black" stroke-width="2"/>
+  <text x="380" y="395" text-anchor="middle" font-size="13">inputs: h_(t-1) and x_t</text>
+  <line x1="330" y1="370" x2="225" y2="250" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="380" y1="370" x2="415" y2="250" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="450" y1="370" x2="615" y2="250" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- arrows to highway operations -->
+  <line x1="225" y1="200" x2="225" y2="124" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="615" y1="200" x2="615" y2="124" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- z gate also multiplies candidate -->
+  <text x="420" y="168" text-anchor="middle" font-size="12" fill="#555">z_t decides how much of the candidate to take</text>
+  <text x="420" y="184" text-anchor="middle" font-size="12" fill="#555">and how much of the old memory to keep (1 - z_t)</text>
+
+  <!-- final formula -->
+  <rect x="180" y="450" width="500" height="36" rx="8" fill="#eaffea" stroke="black" stroke-width="2"/>
+  <text x="430" y="473" text-anchor="middle" font-size="14">h_t = (1 - z_t) x h_(t-1)  +  z_t x h~_t</text>
+</svg>
