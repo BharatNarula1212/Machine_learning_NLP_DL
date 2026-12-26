@@ -141,6 +141,10 @@ For multi-class output, use softmax instead of sigmoid.
 
 *Forward flow chart: each word updates the memory, the loop runs once per word, and only the final memory h_T is used for the prediction.*
 
+<img src="images/rnn_unfold_wiki.png" alt="RNN folded and unfolded over time: x goes through U into h, h feeds itself through V, and h goes through W to the output o" width="760">
+
+*Forward pass on the unfolded RNN (Wikimedia Commons, Recurrent neural network unfold.svg). Match the letters to this guide's names: $x$ = input $x_t$, $U$ = $W_x$, $h$ = hidden state $h_t$, $V$ = $W_h$ (the loop carrying memory to the next step), $W$ = $W_y$, and $o$ = output. Information flows left to right, one step per word.*
+
 ### 5.2 Step by step for "the food is good"
 
 | Time step | Input | What happens |
@@ -185,6 +189,10 @@ Because the same $W_h$ and $W_x$ are used at every time step, the gradient for e
 ![Backward propagation through time flow chart: from the loss back to each word, then one update](images/backward_propagation.svg)
 
 *Backward flow chart: the gradient starts at the loss and walks back through each word. Gradients for the shared weights are added up, and the weights are updated once at the end.*
+
+<img src="images/unfold_through_time.png" alt="A recurrent cell with a feedback loop unfolded through time into copies f1, f2, f3" width="760">
+
+*Why BPTT works (Wikimedia Commons, Unfold through time.png): the looped cell (top) is unfolded into one copy per time step (bottom). Because the copies share the same weights, the gradient is passed backwards through each copy, right to left, and the contributions to the shared weights are summed.*
 
 ### 6.2 The update rule
 
