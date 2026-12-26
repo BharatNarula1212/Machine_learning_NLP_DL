@@ -77,9 +77,7 @@ Notice the backward equation uses $\overleftarrow{h}_{t+1}$, the state from the 
 
 *Forward (red) reads left to right. Backward (blue) reads right to left, so "Bangalore" is read first. The output at the blank combines both directions.*
 
-![Figure 1 of Bahdanau et al. 2014: bidirectional encoder states h_j (forward and backward) feeding an attention model](images/bahdanau_fig1_bidirectional_attention.png)
-
-*Official paper figure: Bahdanau, Cho and Bengio (2014), "Neural Machine Translation by Jointly Learning to Align and Translate," Figure 1 (arXiv:1409.0473). The top row of each encoder box is the forward state, and the bottom row is the backward state. The two are joined to form each h_j.*
+![Bidirectional encoder states feeding an attention model](images/bahdanau_fig1_bidirectional_attention.png)
 
 **Remember:** *Two RNNs read the same sequence in opposite directions. Their states are joined at each position.*
 

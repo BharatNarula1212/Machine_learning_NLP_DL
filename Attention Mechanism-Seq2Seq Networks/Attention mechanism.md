@@ -88,9 +88,7 @@ This $c_i$ is recomputed for every output word.
 
 *At each decoder step, scores are computed from $s_{i-1}$ and each $h_j$. Softmax turns them into weights, and the weighted sum is the new context $c_i$. The new state $s_i$ feeds the next step.*
 
-![Figure 1 of Bahdanau et al. 2014: the attention model with a bidirectional encoder, alignment weights a_t,j and the context from all h_j](images/bahdanau_fig1_bidirectional_attention.png)
-
-*Official paper figure: Bahdanau, Cho and Bengio (2014), Figure 1 (arXiv:1409.0473). The bidirectional encoder states h_j feed the alignment weights a_t,j, which are combined into the context that the decoder state s_t uses.*
+![Attention model with a bidirectional encoder](images/bahdanau_fig1_bidirectional_attention.png)
 
 **Remember:** *Score, normalize, average: the three steps that build a new context for every output word.*
 
@@ -160,9 +158,7 @@ The weights $\alpha_{ij}$ form a matrix: one row per output word, one column per
 
 *Thicker arrow means a larger attention weight. The weights add to 1.*
 
-![Figure 3 of Bahdanau et al. 2014: four sample alignment matrices from English-French translation](images/bahdanau_fig3_alignments.png)
-
-*Official paper figure: Bahdanau, Cho and Bengio (2014), Figure 3 (arXiv:1409.0473). Each grid shows the attention weight alpha_ij for the i-th French word (y-axis) and the j-th English source word (x-axis). Brighter means a larger weight. Panel (a) is an arbitrary sentence; panels (b to d) are random test sentences of 10 to 20 words without unknown words.*
+![Four sample attention alignment matrices](images/bahdanau_fig3_alignments.png)
 
 **Remember:** *Plot the attention weights to see which input words the model used for each output word.*
 

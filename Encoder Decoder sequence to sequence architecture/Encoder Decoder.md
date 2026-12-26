@@ -39,9 +39,7 @@ The model has two parts, each usually an LSTM (or GRU):
 
 *Encoder (blue) reads "Thank you EOS". The last state becomes the context vector (yellow). The decoder (red) starts with SOS and writes "gracias" and then EOS.*
 
-![Figure 1 of Sutskever et al. 2014: the LSTM reads ABC and outputs WXYZ, with EOS marking the end](images/sutskever_fig1_encoder_decoder.png)
-
-*Official paper figure: Sutskever, Vinyals and Le (2014), "Sequence to Sequence Learning with Neural Networks," Figure 1 (arXiv:1409.3215). The model reads the input "A B C", then "<EOS>", and outputs "W X Y Z", then "<EOS>". The decoder receives the previous output word at each step.*
+![Encoder-decoder LSTM reads ABC and outputs WXYZ](images/sutskever_fig1_encoder_decoder.png)
 
 ### What the context vector is
 
