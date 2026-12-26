@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="520" height="300" fill="white"/>
+  <text x="260" y="28" text-anchor="middle" font-size="18" font-weight="bold">Simple RNN (folded view)</text>
+  <!-- output -->
+  <line x1="260" y1="110" x2="260" y2="70" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="275" y="72" font-size="14">y_t (output)</text>
+  <!-- hidden box -->
+  <rect x="200" y="120" width="120" height="60" rx="8" fill="#ffd9a0" stroke="black" stroke-width="2"/>
+  <text x="260" y="156" text-anchor="middle" font-size="16">hidden h_t</text>
+  <!-- self loop -->
+  <path d="M 320 135 C 370 80, 370 200, 320 165" fill="none" stroke="#d33" stroke-width="2" marker-end="url(#r)"/>
+  <text x="380" y="150" font-size="14" fill="#d33">W_hh (feedback)</text>
+  <!-- input -->
+  <line x1="260" y1="240" x2="260" y2="180" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+  <text x="275" y="250" font-size="14">x_t (input word)</text>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d33"/></marker>
+  </defs>
+</svg>
